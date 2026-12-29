@@ -148,6 +148,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .fav-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
 .fav-value{font-family:var(--font-display);font-size:1.05rem;font-weight:600;line-height:1.35}
 .fav-note{font-size:.82rem;color:var(--text-soft);font-weight:300;margin-top:.2rem}
+.fav-order-row{display:flex;gap:.4rem;margin-top:.6rem}.fav-order-row .order-btn{flex:1;text-align:center;padding:.35rem .5rem;font-size:.68rem}
 
 .orders-section{max-width:700px;margin:4rem auto 0}
 .orders-title{font-family:var(--font-display);font-size:1.5rem;font-weight:600;text-align:center;margin-bottom:.6rem}
@@ -503,9 +504,9 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
   const BFAVS=[
     {emoji:'\u{1F3A8}',label:'Colours',value:'Light pink & light purple'},
     {emoji:'\u{1F33C}',label:'Flowers',value:'White lilies'},
-    {emoji:'\u2615',label:'Coffee',value:'Vietnamese',note:'From Kofio & Livestream'},
-    {emoji:'\u{1F374}',label:'Food',value:'Crispy buttery benne dosas'},
-    {emoji:'\u{1F370}',label:'Sweets & Cakes',value:'Rasgulla & cakes',note:'Desai Gaurishankar & Deliciae by Bunty Mahajan'},
+    {emoji:'\u2615',label:'Coffee',value:'Vietnamese',note:'From Kofio & Livestream',orders:[{food:'Vietnamese coffee',sw:'Kofio',zm:'kofio'},{food:'Vietnamese coffee',sw:'Livestream Cafe',zm:'livestream'}]},
+    {emoji:'\u{1F374}',label:'Food',value:'Crispy buttery benne dosas',orders:[{food:'Benne dosas',sw:'Benne Dosas',zm:'benne-dosas'}]},
+    {emoji:'\u{1F370}',label:'Sweets & Cakes',value:'Rasgulla & cakes',note:'Desai Gaurishankar & Deliciae by Bunty Mahajan',orders:[{food:'Rasgulla',sw:'Desai Gaurishankar',zm:'desai-gaurishankar'},{food:'Cakes',sw:'Deliciae Bunty Mahajan',zm:'deliciae'}]},
     {emoji:'\u{1F3AC}',label:'Movie',value:'2 States'},
     {emoji:'\u{1F3B5}',label:'Song',value:'This Love',note:'Vibes to: jigar daaa tukdaaa'},
     {emoji:'\u{1F460}',label:'Footwear',value:'Heels & slip-ons',note:'US size 4'},
@@ -523,6 +524,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
       let h='<span class="fav-emoji">'+(f.emoji||'\u2728')+'</span>';
       h+='<div class="fav-label">'+esc(f.label)+'</div><div class="fav-value">'+esc(f.value)+'</div>';
       if(f.note)h+='<div class="fav-note">'+esc(f.note)+'</div>';
+      if(f.orders)f.orders.forEach(o=>{h+='<div class="fav-order-row"><a href="https://www.swiggy.com/search?query='+encodeURIComponent(o.sw)+'" class="order-btn order-btn-swiggy" target="_blank" rel="noopener">Swiggy</a><a href="https://www.zomato.com/mumbai/delivery?searchQuery='+encodeURIComponent(o.zm)+'" class="order-btn order-btn-zomato" target="_blank" rel="noopener">Zomato</a></div>'});
       if(!f.builtin)h+='<button class="custom-delete" data-id="'+f.id+'" aria-label="Remove">&#10005;</button>';
       c.innerHTML=h;favGrid.appendChild(c);
     });
