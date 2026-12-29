@@ -2,7 +2,10 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<meta name="theme-color" content="#fdf6f8">
 <title>Chinmay & Bhavya — Our Story</title>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,600&family=Outfit:wght@300;400;500;600&display=swap" rel="stylesheet">
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.min.js"></script>
@@ -148,7 +151,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .fav-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
 .fav-value{font-family:var(--font-display);font-size:1.05rem;font-weight:600;line-height:1.35}
 .fav-note{font-size:.82rem;color:var(--text-soft);font-weight:300;margin-top:.2rem}
-.fav-order-row{display:flex;gap:.4rem;margin-top:.6rem}.fav-order-row .order-btn{flex:1;text-align:center;padding:.35rem .5rem;font-size:.68rem}
+.fav-order-row{margin-top:.5rem}.fav-order-label{display:block;font-size:.7rem;color:var(--text-soft);margin-bottom:.25rem;font-weight:500}.fav-order-btns{display:flex;gap:.4rem}.fav-order-btns .order-btn{flex:1;text-align:center;padding:.35rem .5rem;font-size:.68rem}
 
 .orders-section{max-width:700px;margin:4rem auto 0}
 .orders-title{font-family:var(--font-display);font-size:1.5rem;font-weight:600;text-align:center;margin-bottom:.6rem}
@@ -188,13 +191,28 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .loading-text{font-family:var(--font-display);font-size:1.2rem;color:var(--accent-deep)}
 
 @media(max-width:500px){
+  body{padding-top:env(safe-area-inset-top);padding-bottom:env(safe-area-inset-bottom);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right);-webkit-overflow-scrolling:touch}
+  .hero{min-height:85vh;min-height:85svh;padding-top:calc(2rem + env(safe-area-inset-top))}
+  .hero-names{font-size:2.6rem;letter-spacing:-.02em}.hero-tagline{font-size:1.1rem}.amp{font-size:1.6rem}
+  .hero-photo-wrapper{width:150px;height:150px}.hero-photo,.hero-photo-placeholder{width:150px;height:150px}
+  .gallery-scroll{-webkit-overflow-scrolling:touch;scroll-snap-type:x mandatory;padding:0 1rem}
+  .gallery-slot{flex:0 0 170px;height:220px;scroll-snap-align:center}
   .timeline{padding-left:2.5rem}.timeline::before{left:.5rem}
   .timeline-dot{left:-2.3rem}.timeline-item.special .timeline-dot{left:-2.4rem}.timeline-item.wedding .timeline-dot{left:-2.5rem}
+  .timeline-event{font-size:1.1rem}.timeline-detail{font-size:.88rem}
   .favourites-grid{grid-template-columns:1fr 1fr;gap:.8rem}.fav-card{padding:1rem}
-  .order-item{flex-direction:column;align-items:flex-start}.order-buttons{width:100%}.order-btn{flex:1;justify-content:center}
-  .countdown-number{font-size:2rem}.hero{min-height:85vh}
-  .hero-photo-wrapper{width:140px;height:140px}.hero-photo,.hero-photo-placeholder{width:140px;height:140px}
-  .gallery-slot{flex:0 0 170px;height:220px}.form-row-inline{flex-direction:column;gap:.8rem}
+  .fav-value{font-size:.95rem}.fav-label{font-size:.65rem}
+  .order-item{flex-direction:column;align-items:flex-start;padding:1rem}.order-buttons{width:100%}
+  .order-btn{flex:1;justify-content:center;min-height:44px;font-size:.85rem;border-radius:12px}
+  .fav-order-btns .order-btn{min-height:36px;border-radius:10px;font-size:.72rem}
+  .countdown-number{font-size:2rem}
+  .form-row-inline{flex-direction:column;gap:.8rem}
+  input,select,textarea{font-size:16px!important}
+  button,.order-btn,.emoji-pick,.gallery-slot,.photo-slot,.hero-photo-wrapper{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
+  .order-btn:active,.emoji-pick:active,button:active{transform:scale(.96);transition:transform .1s ease}
+  .footer{padding-bottom:calc(1.5rem + env(safe-area-inset-bottom))}
+  .section{padding:3rem 1.2rem}
+  .scroll-hint{margin-bottom:1.5rem}
 }
 @media(prefers-reduced-motion:reduce){.floating-heart,.hero-heart{animation:none}.timeline-item.wedding .timeline-dot{animation:none}.scroll-hint span{animation:none;opacity:.5}*{animation-duration:0s!important}}
 </style>
@@ -524,7 +542,7 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
       let h='<span class="fav-emoji">'+(f.emoji||'\u2728')+'</span>';
       h+='<div class="fav-label">'+esc(f.label)+'</div><div class="fav-value">'+esc(f.value)+'</div>';
       if(f.note)h+='<div class="fav-note">'+esc(f.note)+'</div>';
-      if(f.orders)f.orders.forEach(o=>{h+='<div class="fav-order-row"><a href="https://www.swiggy.com/search?query='+encodeURIComponent(o.sw)+'" class="order-btn order-btn-swiggy" target="_blank" rel="noopener">Swiggy</a><a href="https://www.zomato.com/mumbai/delivery?searchQuery='+encodeURIComponent(o.zm)+'" class="order-btn order-btn-zomato" target="_blank" rel="noopener">Zomato</a></div>'});
+      if(f.orders)f.orders.forEach(o=>{h+='<div class="fav-order-row">'+(f.orders.length>1?'<span class="fav-order-label">'+esc(o.food)+'</span>':'')+'<div class="fav-order-btns"><a href="https://www.swiggy.com/search?query='+encodeURIComponent(o.sw)+'" class="order-btn order-btn-swiggy" target="_blank" rel="noopener">Swiggy</a><a href="https://www.zomato.com/mumbai/delivery?searchQuery='+encodeURIComponent(o.zm)+'" class="order-btn order-btn-zomato" target="_blank" rel="noopener">Zomato</a></div></div>'});
       if(!f.builtin)h+='<button class="custom-delete" data-id="'+f.id+'" aria-label="Remove">&#10005;</button>';
       c.innerHTML=h;favGrid.appendChild(c);
     });
