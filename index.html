@@ -151,7 +151,6 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
 .fav-label{font-size:.72rem;font-weight:600;letter-spacing:.12em;text-transform:uppercase;color:var(--accent-deep);margin-bottom:.3rem}
 .fav-value{font-family:var(--font-display);font-size:1.05rem;font-weight:600;line-height:1.35}
 .fav-note{font-size:.82rem;color:var(--text-soft);font-weight:300;margin-top:.2rem}
-.fav-order-row{margin-top:.5rem}.fav-order-label{display:block;font-size:.7rem;color:var(--text-soft);margin-bottom:.25rem;font-weight:500}.fav-order-btns{display:flex;gap:.4rem}.fav-order-btns .order-btn{flex:1;text-align:center;padding:.35rem .5rem;font-size:.68rem}
 
 .orders-section{max-width:700px;margin:4rem auto 0}
 .orders-title{font-family:var(--font-display);font-size:1.5rem;font-weight:600;text-align:center;margin-bottom:.6rem}
@@ -204,7 +203,6 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
   .fav-value{font-size:.95rem}.fav-label{font-size:.65rem}
   .order-item{flex-direction:column;align-items:flex-start;padding:1rem}.order-buttons{width:100%}
   .order-btn{flex:1;justify-content:center;min-height:44px;font-size:.85rem;border-radius:12px}
-  .fav-order-btns .order-btn{min-height:36px;border-radius:10px;font-size:.72rem}
   .countdown-number{font-size:2rem}
   .form-row-inline{flex-direction:column;gap:.8rem}
   input,select,textarea{font-size:16px!important}
@@ -522,9 +520,9 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
   const BFAVS=[
     {emoji:'\u{1F3A8}',label:'Colours',value:'Light pink & light purple'},
     {emoji:'\u{1F33C}',label:'Flowers',value:'White lilies'},
-    {emoji:'\u2615',label:'Coffee',value:'Vietnamese',note:'From Kofio & Livestream',orders:[{food:'Vietnamese coffee',sw:'Kofio',zm:'kofio'},{food:'Vietnamese coffee',sw:'Livestream Cafe',zm:'livestream'}]},
-    {emoji:'\u{1F374}',label:'Food',value:'Crispy buttery benne dosas',orders:[{food:'Benne dosas',sw:'Benne Dosas',zm:'benne-dosas'}]},
-    {emoji:'\u{1F370}',label:'Sweets & Cakes',value:'Rasgulla & cakes',note:'Desai Gaurishankar & Deliciae by Bunty Mahajan',orders:[{food:'Rasgulla',sw:'Desai Gaurishankar',zm:'desai-gaurishankar'},{food:'Cakes',sw:'Deliciae Bunty Mahajan',zm:'deliciae'}]},
+    {emoji:'\u2615',label:'Coffee',value:'Vietnamese',note:'From Kofio & Livestream'},
+    {emoji:'\u{1F374}',label:'Food',value:'Crispy buttery benne dosas'},
+    {emoji:'\u{1F370}',label:'Sweets & Cakes',value:'Rasgulla & cakes',note:'Desai Gaurishankar & Deliciae by Bunty Mahajan'},
     {emoji:'\u{1F3AC}',label:'Movie',value:'2 States'},
     {emoji:'\u{1F3B5}',label:'Song',value:'This Love',note:'Vibes to: jigar daaa tukdaaa'},
     {emoji:'\u{1F460}',label:'Footwear',value:'Heels & slip-ons',note:'US size 4'},
@@ -542,7 +540,6 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
       let h='<span class="fav-emoji">'+(f.emoji||'\u2728')+'</span>';
       h+='<div class="fav-label">'+esc(f.label)+'</div><div class="fav-value">'+esc(f.value)+'</div>';
       if(f.note)h+='<div class="fav-note">'+esc(f.note)+'</div>';
-      if(f.orders)f.orders.forEach(o=>{h+='<div class="fav-order-row">'+(f.orders.length>1?'<span class="fav-order-label">'+esc(o.food)+'</span>':'')+'<div class="fav-order-btns"><a href="https://www.swiggy.com/search?query='+encodeURIComponent(o.sw)+'" class="order-btn order-btn-swiggy" target="_blank" rel="noopener">Swiggy</a><a href="https://www.zomato.com/mumbai/delivery?searchQuery='+encodeURIComponent(o.zm)+'" class="order-btn order-btn-zomato" target="_blank" rel="noopener">Zomato</a></div></div>'});
       if(!f.builtin)h+='<button class="custom-delete" data-id="'+f.id+'" aria-label="Remove">&#10005;</button>';
       c.innerHTML=h;favGrid.appendChild(c);
     });
@@ -576,7 +573,12 @@ body{font-family:var(--font-body);background:var(--bg);color:var(--text);line-he
     {food:'Onion rings',place:'Social Nesco',sw:'Social Nesco',zm:'social-nesco'},
     {food:'Cheese garlic sticks',place:'Livestream',sw:'Livestream Cafe',zm:'livestream'},
     {food:'Garlic sticks',place:"Domino's",sw:"Domino's Pizza",zm:'dominos-pizza'},
-    {food:"Fries with ketchup & aloo tikki (no tomatoes)",place:"McDonald's",sw:"McDonald's",zm:'mcdonalds'}
+    {food:"Fries with ketchup & aloo tikki (no tomatoes)",place:"McDonald's",sw:"McDonald's",zm:'mcdonalds'},
+    {food:'Vietnamese coffee',place:'Kofio',sw:'Kofio',zm:'kofio'},
+    {food:'Vietnamese coffee',place:'Livestream',sw:'Livestream Cafe',zm:'livestream'},
+    {food:'Crispy buttery benne dosas',place:'Benne Dosas',sw:'Benne Dosas',zm:'benne-dosas'},
+    {food:'Rasgulla',place:'Desai Gaurishankar',sw:'Desai Gaurishankar',zm:'desai-gaurishankar'},
+    {food:'Cakes',place:'Deliciae by Bunty Mahajan',sw:'Deliciae Bunty Mahajan',zm:'deliciae'}
   ];
   const ol=document.getElementById('orderList');
   ORDERS.forEach(o=>{
