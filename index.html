@@ -54,6 +54,11 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .skip-btn{position:absolute;bottom:2rem;font-size:.65rem;letter-spacing:.2em;text-transform:uppercase;color:var(--ink-soft);opacity:.3;padding:.5rem 1rem;transition:opacity .2s}
 .skip-btn:hover{opacity:.7}
 .hero{padding:5rem 1.2rem 4rem;text-align:center;position:relative;z-index:1}
+.hero-photo-wrap{width:110px;height:110px;border-radius:50%;margin:0 auto 1.2rem;overflow:hidden;border:2.5px solid rgba(198,161,91,.3);position:relative;box-shadow:0 4px 16px rgba(201,138,142,.1)}
+.hero-photo{width:100%;height:100%;object-fit:cover}
+.hero-photo-ph{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;background:linear-gradient(135deg,var(--blush-soft),var(--blush));border-radius:50%}
+.hero-photo-ph svg{width:28px;height:28px;opacity:.4}
+.hero-photo-ph span{font-family:var(--font-hand);font-size:.6rem;color:var(--rose);margin-top:2px;opacity:.5}
 .monogram{width:88px;height:88px;border-radius:50%;border:1.5px solid var(--gold);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;position:relative}
 .monogram::after{content:'';position:absolute;inset:-7px;border-radius:50%;border:1px solid rgba(198,161,91,.15)}
 .monogram::before{content:'\2726';position:absolute;top:-4px;right:-4px;font-size:.5rem;color:var(--gold-soft);opacity:.6}
@@ -95,6 +100,13 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .tl-note{font-family:var(--font-hand);font-size:.95rem;color:var(--ink-soft)}
 .tl-card.milestone{background:linear-gradient(135deg,var(--blush-soft),var(--paper));border-color:rgba(198,161,91,.2)}
 .tl-card.milestone .tl-date{color:var(--burgundy)}
+.tl-photo{width:100%;aspect-ratio:16/9;object-fit:cover;border-radius:6px;margin-bottom:.6rem;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.06)}
+.tl-photo-ph{width:100%;aspect-ratio:16/9;border-radius:6px;margin-bottom:.6rem;background:linear-gradient(135deg,var(--blush-soft),var(--blush));display:flex;flex-direction:column;align-items:center;justify-content:center;border:3px solid #fff;box-shadow:0 2px 8px rgba(0,0,0,.04)}
+.tl-photo-ph svg{width:24px;height:24px;opacity:.3}
+.tl-photo-ph span{font-family:var(--font-hand);font-size:.75rem;color:var(--rose);opacity:.5}
+.tl-photo-ph small{font-size:.55rem;color:var(--ink-soft);opacity:.4;margin-top:2px}
+.user-item-wrap{position:relative}.user-del{position:absolute;top:4px;right:4px;width:20px;height:20px;border-radius:50%;background:rgba(112,28,43,.06);color:var(--burgundy);font-size:.7rem;display:flex;align-items:center;justify-content:center;opacity:0;transition:opacity .2s;z-index:5;border:none;cursor:pointer}
+.user-item-wrap:hover .user-del{opacity:1}
 .bento{max-width:680px;margin:0 auto;display:grid;grid-template-columns:repeat(3,1fr);gap:.8rem}
 .bento-card{background:var(--paper);border:1px solid rgba(201,138,142,.1);border-radius:12px;padding:1.3rem;box-shadow:var(--card-shadow);transition:transform .2s;position:relative;overflow:hidden}
 .bento-card:hover{transform:translateY(-2px)}
@@ -106,6 +118,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .bento-note{font-family:var(--font-hand);font-size:.85rem;color:var(--ink-soft);margin-top:.2rem}
 .featured .bento-emoji{font-size:2rem}
 .featured .bento-val{font-size:1.2rem}
+.bento-photo{width:100%;aspect-ratio:3/2;object-fit:cover;border-radius:8px;margin-bottom:.6rem;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.04)}
 .pill-tags{display:flex;flex-wrap:wrap;gap:.4rem;justify-content:center;max-width:600px;margin:2rem auto 0}
 .pill{padding:.3rem .8rem;border-radius:100px;border:1px solid var(--blush);font-size:.7rem;color:var(--rose);font-weight:400;letter-spacing:.03em;background:rgba(246,215,212,.1);transition:all .2s}
 .pill:hover{background:var(--blush-soft);border-color:var(--rose)}
@@ -159,21 +172,34 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .polaroid:nth-child(odd){transform:rotate(-2.5deg)}
 .polaroid:nth-child(even){transform:rotate(2.5deg)}
 .polaroid:hover{transform:rotate(0) scale(1.04)!important;z-index:2}
-.polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
+.polaroid img,.polaroid .pol-ph{width:100%;aspect-ratio:1;object-fit:cover}
+.pol-ph{border-radius:2px;background:linear-gradient(135deg,var(--blush-soft),var(--blush));display:flex;flex-direction:column;align-items:center;justify-content:center}
+.pol-ph svg{width:24px;height:24px;opacity:.3}
+.pol-ph span{font-family:var(--font-hand);font-size:.7rem;color:var(--rose);opacity:.5;margin-top:4px}
+.pol-ph small{font-size:.5rem;color:var(--ink-soft);opacity:.4}
 .polaroid-cap{font-family:var(--font-hand);font-size:1.05rem;color:var(--ink);text-align:center;margin-top:6px}
 .polaroid-date{font-size:.6rem;color:var(--ink-soft);text-align:center;letter-spacing:.1em}
 .lightbox{display:none;position:fixed;inset:0;z-index:1000;background:rgba(61,44,46,.88);align-items:center;justify-content:center;padding:2rem;cursor:pointer;backdrop-filter:blur(8px)}
 .lightbox.active{display:flex}
 .lightbox img{max-width:min(90%,500px);max-height:80vh;border-radius:4px;box-shadow:0 20px 60px rgba(0,0,0,.4);cursor:default}
 .lightbox-close{position:absolute;top:calc(1.5rem + env(safe-area-inset-top,0px));right:1.5rem;width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.1);color:#fff;font-size:1.1rem;display:flex;align-items:center;justify-content:center}
-.ow-teaser{max-width:420px;margin:0 auto;background:var(--paper);border:1px solid rgba(201,138,142,.15);border-radius:16px;padding:2.5rem 2rem;text-align:center;box-shadow:var(--card-shadow)}
-.ow-teaser-label{font-family:var(--font-body);font-size:.6rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;color:var(--rose);margin-bottom:.8rem}
-.ow-teaser-title{font-family:var(--font-hand);font-size:clamp(1.6rem,4vw,2.2rem);color:var(--burgundy);margin-bottom:1.5rem;line-height:1.3}
-.ow-teaser-btn{display:inline-block;padding:.7rem 2.2rem;background:var(--burgundy);color:var(--cream);font-family:var(--font-hand);font-size:1.1rem;border-radius:100px;transition:all .2s;border:none;cursor:pointer}
+/* OPEN WHEN TEASER */
+.ow-teaser-panel{width:100vw;position:relative;left:50%;right:50%;margin-left:-50vw;margin-right:-50vw;padding:4rem 1.2rem;overflow:hidden;background-color:#FFF5F5;background-image:linear-gradient(rgba(240,175,182,.35) 50%,transparent 50%),linear-gradient(90deg,rgba(240,175,182,.35) 50%,transparent 50%);background-size:40px 40px}
+.ow-teaser-hearts{position:absolute;inset:0;pointer-events:none;overflow:hidden}
+.ow-teaser-hearts span{position:absolute;color:var(--rose-deep);opacity:.15;font-size:.7rem}
+.ow-teaser-card{max-width:380px;margin:0 auto;background:var(--paper);padding:2.8rem 2.2rem 2.2rem;text-align:center;position:relative;box-shadow:0 6px 30px rgba(112,28,43,.08);clip-path:polygon(0% 2%,3% 0%,7% 1.5%,11% 0%,15% 2%,19% .5%,23% 1.8%,27% 0%,31% 2%,35% .8%,39% 1.5%,43% 0%,47% 2%,51% .5%,55% 1.8%,59% 0%,63% 2%,67% .8%,71% 1.5%,75% 0%,79% 2%,83% .5%,87% 1.8%,91% 0%,95% 1.5%,100% .5%,100% 98%,97% 100%,93% 98.5%,89% 100%,85% 98%,81% 99.5%,77% 98.2%,73% 100%,69% 98%,65% 99.2%,61% 98.5%,57% 100%,53% 98%,49% 99.5%,45% 98.2%,41% 100%,37% 98%,33% 99.2%,29% 98.5%,25% 100%,21% 98%,17% 99.5%,13% 98.2%,9% 100%,5% 98.5%,0% 100%)}
+.ow-teaser-for{font-family:var(--font-display);font-size:.95rem;color:var(--rose-deep);font-style:italic;margin-bottom:.8rem;letter-spacing:.02em}
+.ow-teaser-heading{font-family:var(--font-display);font-size:clamp(2rem,6vw,2.8rem);font-weight:700;color:var(--burgundy);line-height:1.2;margin-bottom:1.2rem}
+.ow-teaser-bear{width:min(140px,36vw);margin:0 auto 1.5rem}
+.ow-teaser-bear svg{width:100%;height:auto}
+.ow-teaser-flower-tr{position:absolute;top:-6px;right:-2px;width:52px;height:52px;pointer-events:none}
+.ow-teaser-flower-bl{position:absolute;bottom:4px;left:2px;width:36px;height:36px;pointer-events:none}
+.ow-teaser-btn{display:inline-block;padding:.7rem 2.2rem;background:var(--burgundy);color:var(--cream);font-family:var(--font-hand);font-size:1.15rem;border-radius:100px;transition:all .2s;border:none;cursor:pointer}
 .ow-teaser-btn:hover{background:#8B2338;transform:scale(1.03)}
+/* OW OVERLAY */
 .ow-overlay{position:fixed;inset:0;z-index:2000;display:none;flex-direction:column;overflow-y:auto;-webkit-overflow-scrolling:touch}
 .ow-overlay.active{display:flex}
-.ow-overlay-bg{background-color:#FFF5EA;background-image:linear-gradient(45deg,rgba(250,224,221,.35) 25%,transparent 25%,transparent 75%,rgba(250,224,221,.35) 75%),linear-gradient(45deg,rgba(250,224,221,.35) 25%,transparent 25%,transparent 75%,rgba(250,224,221,.35) 75%);background-size:28px 28px;background-position:0 0,14px 14px}
+.ow-overlay-bg{background-color:#FFF5F5;background-image:linear-gradient(rgba(240,175,182,.35) 50%,transparent 50%),linear-gradient(90deg,rgba(240,175,182,.35) 50%,transparent 50%);background-size:40px 40px}
 .ow-close{position:fixed;top:calc(1rem + env(safe-area-inset-top,0px));right:1rem;width:40px;height:40px;border-radius:50%;background:rgba(112,28,43,.08);color:var(--burgundy);font-size:1.2rem;display:flex;align-items:center;justify-content:center;z-index:2001;border:none;cursor:pointer;transition:background .2s;backdrop-filter:blur(4px)}
 .ow-close:hover{background:rgba(112,28,43,.15)}
 .ow-screen{min-height:100vh;min-height:100dvh;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:3rem 1.5rem;opacity:0;pointer-events:none;position:absolute;inset:0;transition:opacity .4s ease;overflow-y:auto}
@@ -205,7 +231,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .ow-letter-body{font-size:.88rem;color:var(--ink);line-height:1.9;font-weight:300;white-space:pre-line}
 .ow-letter-sign{font-family:var(--font-hand);font-size:1rem;color:var(--burgundy);margin-top:1rem;text-align:right}
 .ow-polaroid{background:#fff;padding:6px 6px 30px;box-shadow:0 3px 12px rgba(0,0,0,.06);width:120px;margin:1.2rem auto 0;transform:rotate(-2deg)}
-.ow-polaroid img{width:100%;aspect-ratio:1;object-fit:cover}
+.ow-polaroid img,.ow-polaroid .pol-ph{width:100%;aspect-ratio:1;object-fit:cover}
 .ow-polaroid-cap{font-family:var(--font-hand);font-size:.8rem;color:var(--ink);text-align:center;margin-top:4px}
 .ow-final{max-width:380px;width:100%;background:linear-gradient(135deg,var(--blush-soft),var(--paper));border-radius:12px;padding:2.5rem 2rem;text-align:center;box-shadow:0 4px 24px rgba(112,28,43,.08);position:relative}
 .ow-final::before{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--gold-soft),transparent);border-radius:12px 12px 0 0}
@@ -214,10 +240,47 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 .ow-burst-heart{position:fixed;pointer-events:none;font-size:1.3rem;z-index:2002;animation:owBurst 2s ease-out forwards}
 @keyframes owBurst{0%{opacity:1;transform:translate(0,0) scale(1)}100%{opacity:0;transform:translate(var(--tx),var(--ty)) scale(.3) rotate(45deg)}}
 @media(max-width:500px){.ow-env-grid{gap:.7rem}.ow-env{width:calc(50% - .35rem)}.ow-env-title{font-size:.75rem}.ow-paper{padding:2rem 1.5rem}.ow-screen{padding:2.5rem 1rem}}
+/* ADD BUTTONS */
+.add-btn{display:inline-block;padding:.6rem 1.5rem;border:2px dashed var(--blush);border-radius:100px;font-family:var(--font-hand);font-size:1rem;color:var(--rose);background:transparent;cursor:pointer;transition:all .2s;margin-top:2rem}
+.add-btn:hover{background:var(--blush-soft);border-color:var(--rose)}
+/* FORM MODALS */
+.form-modal{display:none;position:fixed;inset:0;z-index:3000;background:rgba(61,44,46,.5);align-items:center;justify-content:center;padding:1rem;backdrop-filter:blur(4px);overflow-y:auto}
+.form-modal.active{display:flex}
+.form-card{background:var(--paper);border-radius:16px;padding:2rem 1.5rem;max-width:420px;width:100%;box-shadow:0 12px 40px rgba(112,28,43,.12);position:relative;max-height:90vh;overflow-y:auto}
+.form-card h3{font-family:var(--font-display);font-size:1.3rem;font-weight:600;color:var(--burgundy);text-align:center;margin-bottom:1.2rem}
+.form-group{margin-bottom:1rem}
+.form-group label{display:block;font-family:var(--font-hand);font-size:.9rem;color:var(--ink-soft);margin-bottom:.3rem}
+.form-group input,.form-group textarea,.form-group select{width:100%;padding:.6rem .8rem;border:1.5px solid var(--blush);border-radius:8px;font-family:var(--font-body);font-size:16px;color:var(--ink);background:var(--paper);outline:none;transition:border-color .2s;resize:vertical}
+.form-group input:focus,.form-group textarea:focus,.form-group select:focus{border-color:var(--rose)}
+.form-group input::placeholder,.form-group textarea::placeholder{color:var(--ink-soft);opacity:.4}
+.emoji-grid{display:flex;flex-wrap:wrap;gap:.4rem}
+.emoji-opt{width:36px;height:36px;border-radius:8px;border:1.5px solid var(--blush);background:transparent;font-size:1.1rem;display:flex;align-items:center;justify-content:center;cursor:pointer;transition:all .15s}
+.emoji-opt.selected{border-color:var(--burgundy);background:var(--blush-soft)}
+.emoji-opt:hover{background:var(--blush-soft)}
+.photo-upload-area{position:relative;border:2px dashed var(--blush);border-radius:10px;padding:1rem;text-align:center;cursor:pointer;transition:all .2s;min-height:60px;display:flex;align-items:center;justify-content:center;gap:.5rem;flex-wrap:wrap}
+.photo-upload-area:hover{border-color:var(--rose);background:rgba(246,215,212,.05)}
+.photo-upload-area input{position:absolute;inset:0;opacity:0;cursor:pointer}
+.photo-upload-area .ph-text{font-family:var(--font-hand);font-size:.85rem;color:var(--rose);opacity:.6}
+.photo-preview{width:60px;height:60px;border-radius:6px;object-fit:cover;border:2px solid #fff;box-shadow:0 2px 6px rgba(0,0,0,.08)}
+.form-actions{display:flex;gap:.6rem;justify-content:center;margin-top:1.5rem;flex-wrap:wrap}
+.form-actions button{padding:.55rem 1.4rem;border-radius:100px;font-family:var(--font-hand);font-size:1rem;border:none;cursor:pointer;transition:all .2s}
+.form-submit{background:var(--burgundy);color:var(--cream)}
+.form-submit:hover{background:#8B2338}
+.form-cancel{background:transparent;color:var(--ink-soft);border:1.5px solid rgba(201,138,142,.2)!important}
+.form-cancel:hover{background:rgba(201,138,142,.05)}
+.form-error-msg{font-family:var(--font-hand);font-size:.8rem;color:#c0392b;text-align:center;margin-top:.5rem;display:none}
+.form-footer{text-align:center;margin-top:1rem;font-size:.6rem;color:var(--ink-soft);opacity:.4}
+.copy-btn{font-family:var(--font-hand);font-size:.7rem;color:var(--rose);background:none;border:none;cursor:pointer;text-decoration:underline;opacity:.5;transition:opacity .2s;margin-top:.3rem;display:inline-block}
+.copy-btn:hover{opacity:1}
+@keyframes formShake{0%,100%{transform:translateX(0)}20%,60%{transform:translateX(-4px)}40%,80%{transform:translateX(4px)}}
+/* FINALE */
 .finale{background:linear-gradient(170deg,var(--burgundy),#5A1522);padding:5rem 1.5rem;text-align:center;position:relative;overflow:hidden}
 .finale::before{content:'\2726  \2726  \2726';position:absolute;top:2rem;left:50%;transform:translateX(-50%);font-size:.5rem;color:var(--gold);opacity:.2;letter-spacing:1em}
 .finale-title{font-family:var(--font-display);font-size:clamp(2rem,6vw,3.5rem);font-weight:400;color:var(--gold);margin-bottom:1.5rem;text-wrap:balance}
 .finale-text{font-family:var(--font-hand);font-size:clamp(1.1rem,3vw,1.4rem);color:var(--cream);max-width:400px;margin:0 auto 2rem;line-height:1.9;opacity:.85}
+.finale-pol{background:#fff;padding:5px 5px 24px;box-shadow:0 3px 12px rgba(0,0,0,.12);width:100px;margin:0 auto 1.5rem;transform:rotate(-2deg)}
+.finale-pol img,.finale-pol .pol-ph{width:100%;aspect-ratio:1;object-fit:cover}
+.finale-pol-cap{font-family:var(--font-hand);font-size:.7rem;color:var(--ink);text-align:center;margin-top:3px}
 .heart-btn{width:76px;height:76px;border-radius:50%;background:rgba(255,255,255,.06);display:flex;align-items:center;justify-content:center;margin:0 auto 2rem;font-size:2.4rem;transition:transform .2s;border:1px solid rgba(198,161,91,.15)}
 .heart-btn:hover{transform:scale(1.08)}
 .heart-btn:active{transform:scale(.92)}
@@ -243,7 +306,8 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
   .tl-dot{left:-1.6rem;width:12px;height:12px}
   .letter-section{padding:3.5rem 1rem}
   .menu-links{flex-wrap:wrap}
-  input,select,textarea{font-size:16px!important}
+  .ow-teaser-panel{padding:3rem 1rem}
+  .ow-teaser-card{padding:2rem 1.5rem}
   button,.polaroid,.flip-card{-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 }
 </style>
@@ -321,6 +385,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 </div>
 <main id="mainContent" style="display:none">
 <section class="hero">
+  <div class="hero-photo-wrap" id="heroPhotoWrap"><img class="hero-photo" id="heroPhoto" alt="Chinmay & Bhavya" loading="lazy"><div class="hero-photo-ph"><svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C8 8 5 10 5 13.5 5 16.1 7.2 18 9.5 18c1.3 0 2.1-.5 2.5-.5s1.2.5 2.5.5c2.3 0 4.5-1.9 4.5-4.5C19 10 16 8 12 4z" fill="#D4979B"/></svg><span>our photo here</span></div></div>
   <div class="monogram"><span>C &amp; B</span></div>
   <h1 class="hero-title">Chinmay <span class="hero-amp">&amp;</span> Bhavya</h1>
   <p class="hero-hand">a love story, written in firsts</p>
@@ -331,9 +396,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
 </section>
 <section class="letter-section">
   <div class="letter-card reveal">
-    <div class="letter-photo-wrap">
-      <img class="letter-photo" id="letterPhoto" src="photo1.jpg" alt="Us" onerror="this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23FAE0DD%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Caveat%22 font-size=%2224%22 fill=%22%23C98A8E%22%3Eus%3C/text%3E%3C/svg%3E'">
-    </div>
+    <div class="letter-photo-wrap"><img class="letter-photo" id="letterPhoto" alt="Us" loading="lazy"></div>
     <div class="letter-title" id="letterTitle"></div>
     <div class="letter-body" id="letterBody"></div>
     <div class="letter-sign" id="letterSign"></div>
@@ -346,6 +409,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
   <p class="section-sub">every little beginning that became us</p>
   <div class="timeline" id="timeline"></div>
   <div class="hand-note">and the best is yet to come...</div>
+  <div style="text-align:center"><button class="add-btn" id="addFirstBtn">+ Remember another first?</button></div>
 </section>
 <section class="section" style="background:var(--cream);max-width:none;padding-left:0;padding-right:0">
   <div style="max-width:900px;margin:0 auto;padding:0 1.2rem">
@@ -354,6 +418,7 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
     <p class="section-sub">a little museum of things Bhavya loves</p>
     <div class="bento reveal" id="bento"></div>
     <div class="pill-tags reveal" id="pillTags"></div>
+    <div style="text-align:center"><button class="add-btn" id="addFavBtn">+ What else does she love?</button></div>
   </div>
 </section>
 <section class="section">
@@ -386,22 +451,55 @@ body::before{content:'';position:fixed;inset:0;background:url("data:image/svg+xm
     <div class="polaroid-grid" id="polaroidGrid"></div>
   </div>
 </section>
-<section class="section" style="text-align:center">
-  <div class="ow-teaser reveal">
-    <div class="ow-teaser-label">FOR BHAVYA, WITH LOVE</div>
-    <div class="ow-teaser-title">I made something for you</div>
-    <button class="ow-teaser-btn" id="owOpenBtn">what?</button>
+<section class="section" style="text-align:center;max-width:none;padding-left:0;padding-right:0">
+  <div class="ow-teaser-panel">
+    <div class="ow-teaser-hearts" id="owTeaserHearts"></div>
+    <div class="ow-teaser-card">
+      <div class="ow-teaser-flower-tr"><svg viewBox="0 0 60 60" xmlns="http://www.w3.org/2000/svg"><circle cx="30" cy="28" r="5" fill="#E8B44C"/><circle cx="30" cy="18" r="8" fill="#D4979B" opacity=".85"/><circle cx="38" cy="23" r="8" fill="#FAE0DD" opacity=".85"/><circle cx="38" cy="33" r="8" fill="#D4979B" opacity=".8"/><circle cx="30" cy="38" r="8" fill="#FAE0DD" opacity=".8"/><circle cx="22" cy="33" r="8" fill="#D4979B" opacity=".85"/><circle cx="22" cy="23" r="8" fill="#FAE0DD" opacity=".8"/><circle cx="48" cy="48" r="4" fill="#D4979B" opacity=".5"/><circle cx="48" cy="48" r="1.5" fill="#E8B44C" opacity=".6"/></svg></div>
+      <div class="ow-teaser-flower-bl"><svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg"><circle cx="22" cy="22" r="3.5" fill="#E8B44C"/><circle cx="22" cy="15" r="5.5" fill="#D4979B" opacity=".7"/><circle cx="28" cy="18" r="5.5" fill="#FAE0DD" opacity=".7"/><circle cx="28" cy="26" r="5.5" fill="#D4979B" opacity=".7"/><circle cx="22" cy="29" r="5.5" fill="#FAE0DD" opacity=".7"/><circle cx="16" cy="26" r="5.5" fill="#D4979B" opacity=".7"/><circle cx="16" cy="18" r="5.5" fill="#FAE0DD" opacity=".7"/></svg></div>
+      <div class="ow-teaser-for">for Bhavya <span style="color:var(--rose);opacity:.5">&#9825;</span></div>
+      <div class="ow-teaser-heading">I made<br>something for<br>you</div>
+      <div class="ow-teaser-bear" aria-hidden="true"><svg viewBox="0 0 160 180" xmlns="http://www.w3.org/2000/svg"><circle cx="50" cy="40" r="16" fill="#A07020"/><circle cx="50" cy="40" r="9" fill="#D4BA7A"/><circle cx="110" cy="40" r="16" fill="#A07020"/><circle cx="110" cy="40" r="9" fill="#D4BA7A"/><circle cx="80" cy="68" r="35" fill="#B8862D"/><ellipse cx="80" cy="130" rx="38" ry="35" fill="#B8862D"/><ellipse cx="80" cy="132" rx="25" ry="24" fill="#F5E6C8"/><ellipse cx="80" cy="80" rx="14" ry="10" fill="#F5E6C8"/><circle cx="68" cy="62" r="3.5" fill="#3D2C2E"/><circle cx="67" cy="60.5" r="1" fill="#fff"/><circle cx="92" cy="62" r="3.5" fill="#3D2C2E"/><circle cx="91" cy="60.5" r="1" fill="#fff"/><ellipse cx="80" cy="75" rx="3.5" ry="2.5" fill="#5A3A10"/><path d="M75 80Q80 85 85 80" stroke="#5A3A10" stroke-width="1.2" fill="none"/><circle cx="60" cy="74" r="5" fill="#D4979B" opacity=".3"/><circle cx="100" cy="74" r="5" fill="#D4979B" opacity=".3"/><ellipse cx="47" cy="122" rx="11" ry="20" fill="#A07020" transform="rotate(12 47 122)"/><ellipse cx="113" cy="118" rx="11" ry="20" fill="#A07020" transform="rotate(-12 113 118)"/><ellipse cx="60" cy="162" rx="14" ry="9" fill="#A07020"/><ellipse cx="100" cy="162" rx="14" ry="9" fill="#A07020"/><ellipse cx="60" cy="164" rx="9" ry="5" fill="#D4BA7A"/><ellipse cx="100" cy="164" rx="9" ry="5" fill="#D4BA7A"/><line x1="126" y1="102" x2="126" y2="130" stroke="#6B8B4E" stroke-width="2.5" stroke-linecap="round"/><ellipse cx="132" cy="120" rx="5" ry="2.5" fill="#6B8B4E" transform="rotate(-30 132 120)"/><circle cx="126" cy="97" r="3.5" fill="#E8B44C"/><circle cx="120" cy="93" r="5" fill="#D4979B"/><circle cx="132" cy="93" r="5" fill="#D4979B"/><circle cx="120" cy="101" r="5" fill="#FAE0DD"/><circle cx="132" cy="101" r="5" fill="#FAE0DD"/><circle cx="126" cy="88" r="5" fill="#D4979B" opacity=".7"/></svg></div>
+      <button class="ow-teaser-btn" id="owOpenBtn">what?</button>
+    </div>
   </div>
 </section>
 <section class="finale" id="finale">
   <div class="finale-title">You Are My Home</div>
   <div class="finale-text" id="finaleText"></div>
+  <div class="finale-pol" id="finalePol"><img id="finalePhoto" alt="Us" loading="lazy"><div class="finale-pol-cap">always &amp; forever</div></div>
   <button class="heart-btn" id="heartBtn" aria-label="Send love">&#10084;&#65039;</button>
   <div class="gold-line" style="background:var(--gold);opacity:.2;margin-bottom:2rem"></div>
   <div class="finale-footer">Made with all my heart, for Bhavya</div>
   <div class="finale-credit">From Chinmay</div>
 </section>
 </main>
+<div class="form-modal" id="addFirstModal">
+  <div class="form-card">
+    <h3>Remember another first</h3>
+    <div class="form-group"><label>When was it? *</label><input type="date" id="af-date"></div>
+    <div class="form-group"><label>What was it? *</label><input type="text" id="af-title" placeholder="First long drive together"></div>
+    <div class="form-group"><label>A little detail</label><textarea id="af-note" rows="2" placeholder="tell me more..."></textarea></div>
+    <div class="form-group"><label>Pick an emoji</label><div class="emoji-grid" id="af-emoji"></div></div>
+    <div class="form-group"><label>Add a photo</label><div class="photo-upload-area" id="af-photo-area"><input type="file" accept="image/*" id="af-photo"><span class="ph-text">tap to add a photo</span></div></div>
+    <div class="form-error-msg" id="af-error">please fill in the date and title</div>
+    <div class="form-actions"><button class="form-submit" id="af-save">Add to our story</button><button class="form-cancel" id="af-cancel">Cancel</button></div>
+    <div class="form-footer">Saved on this device<br><button class="copy-btn" id="af-copy">Copy my additions</button></div>
+  </div>
+</div>
+<div class="form-modal" id="addFavModal">
+  <div class="form-card">
+    <h3>What else does she love?</h3>
+    <div class="form-group"><label>Category</label><select id="afv-cat"><option>Food</option><option>Drink</option><option>Song</option><option>Movie or Show</option><option>Flower</option><option>Colour</option><option>Place</option><option>Comfort Thing</option><option>Activity</option><option>Other</option></select></div>
+    <div class="form-group"><label>The favourite *</label><input type="text" id="afv-val" placeholder="her favourite thing"></div>
+    <div class="form-group"><label>A little note</label><textarea id="afv-note" rows="2" placeholder="why she loves it or a memory"></textarea></div>
+    <div class="form-group"><label>Pick an emoji</label><div class="emoji-grid" id="afv-emoji"></div></div>
+    <div class="form-group"><label>Add a photo</label><div class="photo-upload-area" id="afv-photo-area"><input type="file" accept="image/*" id="afv-photo"><span class="ph-text">tap to add a photo</span></div></div>
+    <div class="form-error-msg" id="afv-error">please fill in the favourite</div>
+    <div class="form-actions"><button class="form-submit" id="afv-save">Add to her favourites</button><button class="form-cancel" id="afv-cancel">Cancel</button></div>
+    <div class="form-footer">Saved on this device<br><button class="copy-btn" id="afv-copy">Copy my additions</button></div>
+  </div>
+</div>
 <script>
 (function(){
 var CONFIG={myName:'Chinmay',herName:'Bhavya',startDate:'2026-08-02',
@@ -411,31 +509,42 @@ favourites:[{emoji:'\uD83C\uDF55',cat:'Favourite Food',val:'Crispy buttery benne
 pillThings:['sunsets','long drives','cold coffee','sketching','beach vibes','rasgulla','jigar daaa tukdaaa','white lilies','light pink everything','cozy blankets','dessert first'],
 orders:[{emoji:'\uD83E\uDDC0',name:'Cheese Garlic Roast',place:'Benne Dosas',note:'the crispy comfort classic'},{emoji:'\uD83E\uDD5F',name:'Dimsums',place:'The Nine',note:'always her first pick'},{emoji:'\uD83E\uDDC5',name:'Onion Rings',place:'Social Nesco',note:'perfect with everything'},{emoji:'\uD83E\uDDC0',name:'Cheese Garlic Sticks',place:'Livestream',note:'with her Vietnamese coffee'},{emoji:'\uD83C\uDF55',name:'Garlic Sticks',place:"Domino's",note:'the reliable craving fix'},{emoji:'\uD83C\uDF5F',name:'Fries + Aloo Tikki',place:"McDonald's",note:'fries with ketchup, tikki without tomatoes'},{emoji:'\u2615',name:'Vietnamese Coffee',place:'Kofio & Livestream',note:'her daily fuel'},{emoji:'\uD83C\uDF70',name:'Rasgulla',place:'Desai Gaurishankar',note:'the sweetest sweet'},{emoji:'\uD83C\uDF82',name:'Cakes',place:'Deliciae by Bunty Mahajan',note:'birthday go-to, always'}],
 songs:[{name:'This Love',artist:'Taylor Swift',why:'this is our song \u2014 it always finds its way back, just like us',link:'#'},{name:'Jigar Da Tukda',artist:'Ladies vs Ricky Bahl',why:'the song she vibes to the most, and it makes me smile every time',link:'#'},{name:'Kabira',artist:'2 States',why:'from her favourite movie \u2014 every lyric feels like it was written for us',link:'#'}],
-polaroids:[{src:'photo2.jpg',caption:'this laugh',date:'2nd Aug 2026'},{src:'photo3.jpg',caption:'my favourite view',date:'30th Aug 2026'},{src:'photo4.jpg',caption:'us being us',date:'Oct 2026'},{src:'photo5.jpg',caption:'home',date:'29th Oct 2026'},{src:'photo6.jpg',caption:'always & forever',date:''}],
+polaroids:[{caption:'this laugh',date:'2nd Aug 2026'},{caption:'my favourite view',date:'30th Aug 2026'},{caption:'us being us',date:'Oct 2026'},{caption:'home',date:'29th Oct 2026'},{caption:'always & forever',date:''},{caption:'forever yours',date:''}],
+// EDIT OPEN WHEN LETTERS HERE
 openWhen:{letters:[{key:'miss',title:'you miss me',body:"Hey love,\n\nIf you're reading this, close your eyes for a second and imagine I'm right there, holding your hand, annoying you, and talking about absolutely nothing.\n\nI miss you too, probably more than you know. The distance is only temporary, but what we have is not.\n\nI'm always yours.",sign:'Yours, Chinmay'},{key:'sad',title:"you're sad",body:"Hi baby,\n\nI know today feels heavy, so just breathe with me for a moment. You are stronger, softer and more beautiful than you realise, even on your hardest days.\n\nI wish I could wipe your tears and make you laugh right now. Until I can, remember I'm cheering for you in every little thing you do.\n\nThis feeling will pass. My love won't.",sign:'Always by your side, Chinmay'},{key:'happy',title:"you're happy",body:"Yay, this is my favourite envelope to write.\n\nYour happiness is my favourite sound in the world. Tell me everything, every small detail, I want to hear all of it.\n\nI'm so proud of you, and I hope you keep smiling exactly like that. It suits you.",sign:'Celebrating you, always, Chinmay'},{key:'hug',title:'you need a hug',body:"Come here.\n\nClose your eyes and imagine my arms around you, your head right where it belongs, and me refusing to let go for at least one full minute.\n\nThis hug has no expiry date. You can redeem it anytime, as many times as you want. The real one is pending and will be delivered in person.",sign:'Your hug supplier, Chinmay'},{key:'argued',title:'we argued',body:"Hey, take a deep breath with me.\n\nI don't like us being upset with each other. It's never you versus me, it's us versus the problem.\n\nI love you more than my ego, more than being right, more than this silly fight. When you're ready, let's talk, listen, and fix it together.\n\nI will keep choosing you.",sign:'I love you, Chinmay',hasPhoto:true}],finalLetter:{body:"If you've made it through these letters, I hope at least one of them made you smile.\n\nI wrote them for the days I can't be right next to you, so you never have to wonder how I feel.\n\nYou are loved, deeply, constantly, and without question.\n\nAlways.",sign:'From Chinmay, for Bhavya'}},
 finaleText:'I do not know what the future looks like, but I know you are in it. Every plan, every dream, every quiet morning and late night \u2014 it is all better because you are there. I choose you, Bhavya. Today, tomorrow, and on the 1st of March 2027 when I get to call you mine, forever.',
 tenThings:['Your smile \u2014 the real one, the one that reaches your eyes and makes everything stop for a second.','Your laugh \u2014 especially the uncontrollable one when something catches you off guard. It is the cutest thing in the world.','The way you care \u2014 deeply, quietly, without ever asking for credit.','Your patience \u2014 with me, with the world, even on the days when it is hard.','Our conversations \u2014 the ones that start about nothing and end up meaning everything.','Your creativity \u2014 the way you sketch, draw, and see beauty in everything.','Your hugs \u2014 the kind that feel like coming home after a very long day.','The way you make ordinary days feel special \u2014 just by being there.','Your heart \u2014 how big it is, how much it holds, how gently it loves.','Simply you \u2014 because you are you, and that is my favourite thing in the entire world.']};
+// REPLACE PHOTOS HERE: upload files with these exact names beside index.html
+var IMAGES={hero:'hero.jpg',letter:'letter.jpg',firsts:['first1.jpg','first2.jpg','first3.jpg','first4.jpg','first5.jpg','first6.jpg','first7.jpg','first8.jpg'],favFeatured:'fav-featured.jpg',favFood:'fav-food.jpg',favDrink:'fav-drink.jpg',favPlace:'fav-place.jpg',moments:['moment1.jpg','moment2.jpg','moment3.jpg','moment4.jpg','moment5.jpg','moment6.jpg'],argued:'argued.jpg',final:'final.jpg'};
+var heartSvg='<svg viewBox="0 0 24 24" fill="none" xmlns="http://www.w3.org/2000/svg"><path d="M12 4C8 8 5 10 5 13.5 5 16.1 7.2 18 9.5 18c1.3 0 2.1-.5 2.5-.5s1.2.5 2.5.5c2.3 0 4.5-1.9 4.5-4.5C19 10 16 8 12 4z" fill="#D4979B" opacity=".3"/></svg>';
 function esc(s){var d=document.createElement('div');d.textContent=s;return d.innerHTML}
+function makePh(fn,label){return '<div class="pol-ph">'+heartSvg+'<span>'+(label||'our photo here')+'</span><small>replace: '+esc(fn)+'</small></div>'}
+function setupImg(img,src,label){img.src=src;img.onerror=function(){var ph=document.createElement('div');ph.className='pol-ph';ph.style.cssText='width:100%;aspect-ratio:1;border-radius:inherit';ph.innerHTML=heartSvg+'<span>'+(label||'our photo here')+'</span><small style="font-size:.5rem;color:#8A6E71;opacity:.4">replace: '+esc(src)+'</small>';this.replaceWith(ph)}}
 var cover=document.getElementById('envelopeCover'),seal=document.getElementById('waxSeal'),flap=document.getElementById('envelopeFlap'),slide=document.getElementById('letterSlide'),main=document.getElementById('mainContent'),cta=document.getElementById('coverCta');
 function openEnvelope(){seal.classList.add('broken');cta.style.opacity='0';setTimeout(function(){flap.classList.add('open')},500);setTimeout(function(){slide.classList.add('up')},1000);setTimeout(function(){cover.classList.add('gone');main.style.display='block'},2600)}
 seal.onclick=openEnvelope;
 document.getElementById('skipBtn').onclick=function(){cover.classList.add('gone');main.style.display='block'};
-var petalsEl=document.getElementById('petals'),petalChars=['\uD83C\uDF38','\u273F','\u2740','\uD83E\uDE77','\u2726','\uD83E\uDD0D'];
 var noMotion=window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-if(!noMotion){for(var i=0;i<10;i++){var p=document.createElement('span');p.className='petal';p.textContent=petalChars[i%petalChars.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=(16+Math.random()*18)+'s';p.style.animationDelay=Math.random()*14+'s';p.style.fontSize=(.6+Math.random()*.5)+'rem';petalsEl.appendChild(p)}}
-var starsEl=document.getElementById('stars');
-if(!noMotion){for(var i=0;i<15;i++){var s=document.createElement('span');s.className='star';s.textContent='\u2726';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*6+'s';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.fontSize=(.3+Math.random()*.4)+'rem';starsEl.appendChild(s)}}
+if(!noMotion){var petalsEl=document.getElementById('petals'),petalChars=['\uD83C\uDF38','\u273F','\u2740','\uD83E\uDE77','\u2726','\uD83E\uDD0D'];for(var i=0;i<10;i++){var p=document.createElement('span');p.className='petal';p.textContent=petalChars[i%petalChars.length];p.style.left=Math.random()*100+'%';p.style.animationDuration=(16+Math.random()*18)+'s';p.style.animationDelay=Math.random()*14+'s';p.style.fontSize=(.6+Math.random()*.5)+'rem';petalsEl.appendChild(p)}}
+if(!noMotion){var starsEl=document.getElementById('stars');for(var i=0;i<15;i++){var s=document.createElement('span');s.className='star';s.textContent='\u2726';s.style.left=Math.random()*100+'%';s.style.top=Math.random()*100+'%';s.style.animationDelay=Math.random()*6+'s';s.style.animationDuration=(3+Math.random()*4)+'s';s.style.fontSize=(.3+Math.random()*.4)+'rem';starsEl.appendChild(s)}}
+var tHeartsEl=document.getElementById('owTeaserHearts');
+if(tHeartsEl){[[8,6],[85,10],[12,80],[90,75],[50,5],[45,90],[3,45],[95,50]].forEach(function(pos){var h=document.createElement('span');h.textContent='\u2665';h.style.left=pos[0]+'%';h.style.top=pos[1]+'%';tHeartsEl.appendChild(h)})}
+setupImg(document.getElementById('heroPhoto'),IMAGES.hero,'our photo here');
+setupImg(document.getElementById('letterPhoto'),IMAGES.letter,'us');
+setupImg(document.getElementById('finalePhoto'),IMAGES.final,'always');
 var startDate=new Date(CONFIG.startDate+'T00:00:00+05:30'),counterEl=document.getElementById('counter');
-function tickCounter(){var diff=Date.now()-startDate;if(diff<0){counterEl.innerHTML='<div style="font-family:var(--font-hand);color:var(--rose)">Coming soon...</div>';return}var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),s=Math.floor(diff%6e4/1e3);counterEl.innerHTML=[[d,'Days'],[h,'Hours'],[m,'Minutes'],[s,'Seconds']].map(function(a){return'<div class="counter-unit"><div class="counter-num">'+a[0]+'</div><div class="counter-label">'+a[1]+'</div></div>'}).join('')}
+function tickCounter(){var diff=Date.now()-startDate;if(diff<0){counterEl.innerHTML='<div style="font-family:var(--font-hand);color:var(--rose)">Coming soon...</div>';return}var d=Math.floor(diff/864e5),h=Math.floor(diff%864e5/36e5),m=Math.floor(diff%36e5/6e4),sec=Math.floor(diff%6e4/1e3);counterEl.innerHTML=[[d,'Days'],[h,'Hours'],[m,'Minutes'],[sec,'Seconds']].map(function(a){return'<div class="counter-unit"><div class="counter-num">'+a[0]+'</div><div class="counter-label">'+a[1]+'</div></div>'}).join('')}
 tickCounter();setInterval(tickCounter,1000);
 document.getElementById('letterTitle').textContent=CONFIG.letter.title;
 document.getElementById('letterBody').innerHTML=CONFIG.letter.paragraphs.map(function(p){return'<p>'+esc(p)+'</p>'}).join('');
 document.getElementById('letterSign').textContent=CONFIG.letter.sign;
 if(CONFIG.letter.ps)document.getElementById('letterPs').textContent=CONFIG.letter.ps;
 var tl=document.getElementById('timeline');
-CONFIG.firsts.forEach(function(f){var item=document.createElement('div');item.className='tl-item';item.innerHTML='<div class="tl-dot"></div><div class="tl-card'+(f.milestone?' milestone':'')+'"><div class="tl-date">'+esc(f.date)+'</div><div class="tl-title">'+f.emoji+' '+esc(f.title)+'</div><div class="tl-note">'+esc(f.note)+'</div></div>';tl.appendChild(item)});
+function parseDate(d){var m={'january':0,'february':1,'march':2,'april':3,'may':4,'june':5,'july':6,'august':7,'september':8,'october':9,'november':10,'december':11};var p=d.match(/(\d{1,2})\w*\s+(\w+)\s+(\d{4})/);if(p)return new Date(+p[3],m[p[2].toLowerCase()]||0,+p[1]).getTime();var iso=Date.parse(d);return isNaN(iso)?0:iso}
+function renderTimeline(){tl.innerHTML='';var all=CONFIG.firsts.slice();loadUserFirsts().forEach(function(uf){all.push({date:uf.date,emoji:uf.emoji||'\u2764\uFE0F',title:uf.title,note:uf.note||'',milestone:false,_user:true,_id:uf.id,_photo:uf.photo})});all.sort(function(a,b){return parseDate(a.date)-parseDate(b.date)});all.forEach(function(f,idx){var item=document.createElement('div');item.className='tl-item';if(f._user)item.classList.add('user-item-wrap');var photoHtml='';if(f._user&&f._photo){photoHtml='<img class="tl-photo" src="'+f._photo+'" alt="'+esc(f.title)+'" loading="lazy">'}else if(!f._user){var ci=CONFIG.firsts.indexOf(f);if(ci>=0&&ci<IMAGES.firsts.length){photoHtml='<div class="tl-img-slot" data-img="'+IMAGES.firsts[ci]+'"></div>'}}var delBtn=f._user?'<button class="user-del" data-uid="'+f._id+'" data-type="first" title="Remove">\u00D7</button>':'';item.innerHTML=delBtn+'<div class="tl-dot"></div><div class="tl-card'+(f.milestone?' milestone':'')+'">'+photoHtml+'<div class="tl-date">'+esc(f.date)+'</div><div class="tl-title">'+f.emoji+' '+esc(f.title)+'</div>'+(f.note?'<div class="tl-note">'+esc(f.note)+'</div>':'')+'</div>';var slot=item.querySelector('.tl-img-slot');if(slot){var src=slot.getAttribute('data-img');var img=document.createElement('img');img.className='tl-photo';img.alt=f.title;img.loading='lazy';img.src=src;img.onerror=function(){var ph=document.createElement('div');ph.className='tl-photo-ph';ph.innerHTML=heartSvg+'<span>our photo here</span><small>replace: '+esc(src)+'</small>';this.replaceWith(ph)};slot.replaceWith(img)}tl.appendChild(item)});document.querySelectorAll('.user-del[data-type="first"]').forEach(function(btn){btn.onclick=function(){if(confirm('Remove this first?')){deleteUserFirst(btn.getAttribute('data-uid'));renderTimeline();observeAll()}}});observeAll()}
 var bento=document.getElementById('bento');
-CONFIG.favourites.forEach(function(f){var c=document.createElement('div');c.className='bento-card reveal'+(f.featured?' featured':'');c.innerHTML='<div class="bento-emoji">'+f.emoji+'</div><div class="bento-cat">'+esc(f.cat)+'</div><div class="bento-val">'+esc(f.val)+'</div>'+(f.note?'<div class="bento-note">'+esc(f.note)+'</div>':'');bento.appendChild(c)});
+var favImgMap={0:IMAGES.favFeatured,1:IMAGES.favDrink,6:IMAGES.favPlace};
+function renderFavourites(){bento.innerHTML='';var all=CONFIG.favourites.slice();loadUserFavs().forEach(function(uf){all.push({emoji:uf.emoji||'\u2764\uFE0F',cat:uf.cat||'Other',val:uf.val,note:uf.note||'',featured:false,_user:true,_id:uf.id,_photo:uf.photo})});all.forEach(function(f,idx){var c=document.createElement('div');c.className='bento-card reveal'+(f.featured?' featured':'');if(f._user)c.classList.add('user-item-wrap');var photoHtml='';if(f._user&&f._photo){photoHtml='<img class="bento-photo" src="'+f._photo+'" alt="'+esc(f.val)+'" loading="lazy">'}else if(!f._user&&favImgMap[idx]!==undefined){photoHtml='<div class="bento-img-slot" data-img="'+favImgMap[idx]+'"></div>'}var delBtn=f._user?'<button class="user-del" data-uid="'+f._id+'" data-type="fav" title="Remove">\u00D7</button>':'';c.innerHTML=delBtn+photoHtml+'<div class="bento-emoji">'+f.emoji+'</div><div class="bento-cat">'+esc(f.cat)+'</div><div class="bento-val">'+esc(f.val)+'</div>'+(f.note?'<div class="bento-note">'+esc(f.note)+'</div>':'');var slot=c.querySelector('.bento-img-slot');if(slot){var src=slot.getAttribute('data-img');var img=document.createElement('img');img.className='bento-photo';img.alt=f.val;img.loading='lazy';img.src=src;img.onerror=function(){this.style.display='none'};slot.replaceWith(img)}bento.appendChild(c)});document.querySelectorAll('.user-del[data-type="fav"]').forEach(function(btn){btn.onclick=function(){if(confirm('Remove this favourite?')){deleteUserFav(btn.getAttribute('data-uid'));renderFavourites();observeAll()}}});observeAll()}
 var pillWrap=document.getElementById('pillTags');
 CONFIG.pillThings.forEach(function(t){var p=document.createElement('span');p.className='pill';p.textContent=t;pillWrap.appendChild(p)});
 var menu=document.getElementById('menuCard'),menuHTML='<div class="menu-header"><h3>Her Go-to Orders</h3><p>in case of emergency, order these</p></div>';
@@ -445,30 +554,61 @@ var tenGrid=document.getElementById('tenGrid'),flipped=0;
 CONFIG.tenThings.forEach(function(t,i){var card=document.createElement('div');card.className='flip-card';card.setAttribute('role','button');card.innerHTML='<div class="flip-inner"><div class="flip-front"><div class="num">'+(i+1)+'</div><div class="tap">tap me</div></div><div class="flip-back"><div class="thing">'+esc(t)+'</div></div></div>';card.onclick=function(){if(!card.classList.contains('flipped')){card.classList.add('flipped');flipped++;document.getElementById('flipCounter').textContent=flipped+' of 10 opened'}};tenGrid.appendChild(card)});
 var songList=document.getElementById('songList');
 CONFIG.songs.forEach(function(s){var item=document.createElement('div');item.className='song-item';item.innerHTML='<div class="song-name">'+esc(s.name)+'</div><div class="song-artist">'+esc(s.artist)+'</div><div class="song-why">'+esc(s.why)+'</div><a href="'+s.link+'" class="song-link" target="_blank" rel="noopener">Listen on Spotify \u2192</a>';songList.appendChild(item)});
-var polGrid=document.getElementById('polaroidGrid'),fb=['data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23FAE0DD%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Caveat%22 font-size=%2228%22 fill=%22%23C98A8E%22%3Eus%3C/text%3E%3C/svg%3E','data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22300%22 height=%22300%22%3E%3Crect fill=%22%23FFF5EA%22 width=%22300%22 height=%22300%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Caveat%22 font-size=%2226%22 fill=%22%23C6A15B%22%3Ememory%3C/text%3E%3C/svg%3E'];
-CONFIG.polaroids.forEach(function(p,i){var pol=document.createElement('div');pol.className='polaroid reveal';var img=document.createElement('img');img.src=p.src;img.alt=p.caption;img.onerror=function(){this.src=fb[i%fb.length]};pol.appendChild(img);pol.innerHTML+='<div class="polaroid-cap">'+esc(p.caption)+'</div>'+(p.date?'<div class="polaroid-date">'+esc(p.date)+'</div>':'');pol.querySelector('img').onclick=function(){document.getElementById('lightboxImg').src=pol.querySelector('img').src;document.getElementById('lightbox').classList.add('active')};polGrid.appendChild(pol)});
+var polGrid=document.getElementById('polaroidGrid');
+CONFIG.polaroids.forEach(function(pol,i){var d=document.createElement('div');d.className='polaroid reveal';var src=IMAGES.moments[i]||('moment'+(i+1)+'.jpg');var img=document.createElement('img');img.alt=pol.caption;img.loading='lazy';img.src=src;img.onerror=function(){var ph=document.createElement('div');ph.className='pol-ph';ph.style.cssText='width:100%;aspect-ratio:1';ph.innerHTML=heartSvg+'<span>our photo here</span><small style="font-size:.5rem;color:#8A6E71;opacity:.4">replace: '+esc(src)+'</small>';this.replaceWith(ph)};d.appendChild(img);d.innerHTML+='<div class="polaroid-cap">'+esc(pol.caption)+'</div>'+(pol.date?'<div class="polaroid-date">'+esc(pol.date)+'</div>':'');d.onclick=function(){var imgEl=d.querySelector('img');if(imgEl){document.getElementById('lightboxImg').src=imgEl.src;document.getElementById('lightbox').classList.add('active')}};polGrid.appendChild(d)});
 var lb=document.getElementById('lightbox');lb.onclick=function(e){if(e.target===lb||e.target.closest('.lightbox-close'))lb.classList.remove('active')};
 var owOpenedSet=new Set(),owCurrentScreen=0,owHasSeenIntro=false,owOverlay=document.getElementById('owOverlay');
 function owNext(n){if(n===4)owHasSeenIntro=true;document.querySelectorAll('.ow-screen.active').forEach(function(s){s.classList.remove('active')});owCurrentScreen=n;var next=document.getElementById('owScreen'+n);if(next){void next.offsetWidth;next.classList.add('active')}owOverlay.scrollTo(0,0);if(n===4)updateOwProgress()}
 window.owNext=owNext;
-function updateOwProgress(){var total=CONFIG.openWhen.letters.length;document.getElementById('owProgress').textContent=owOpenedSet.size+' of '+total+' opened'}
+function updateOwProgress(){document.getElementById('owProgress').textContent=owOpenedSet.size+' of '+CONFIG.openWhen.letters.length+' opened'}
 var owEnvGrid=document.getElementById('owEnvGrid');
 CONFIG.openWhen.letters.forEach(function(letter,i){var env=document.createElement('div');env.className='ow-env';env.id='owEnv'+i;env.setAttribute('role','button');env.innerHTML='<svg class="ow-env-seal" viewBox="0 0 24 22"><path d="M12 3C6 9 2 12 2 15.5 2 18.5 4.5 21 7.5 21c1.9 0 3.4-.9 4.5-2.3C13.1 20.1 14.6 21 16.5 21 19.5 21 22 18.5 22 15.5 22 12 18 9 12 3z" fill="#C6A15B"/></svg><div class="ow-env-label">open when</div><div class="ow-env-title">'+esc(letter.title)+'</div>';env.onclick=function(){openOwLetter(i)};owEnvGrid.appendChild(env)});
-function openOwLetter(i){var letter=CONFIG.openWhen.letters[i];document.getElementById('owLetterTitle').textContent='Open when '+letter.title;document.getElementById('owLetterBody').textContent=letter.body;document.getElementById('owLetterSign').textContent=letter.sign;var extra=document.getElementById('owLetterExtra');extra.innerHTML='';if(letter.hasPhoto){var pol=document.createElement('div');pol.className='ow-polaroid';var img=document.createElement('img');img.src=CONFIG.polaroids[0].src;img.alt='Chinmay & Bhavya';img.onerror=function(){this.src='data:image/svg+xml,%3Csvg xmlns=%22http://www.w3.org/2000/svg%22 width=%22200%22 height=%22200%22%3E%3Crect fill=%22%23FAE0DD%22 width=%22200%22 height=%22200%22/%3E%3Ctext x=%2250%25%22 y=%2250%25%22 dominant-baseline=%22middle%22 text-anchor=%22middle%22 font-family=%22Caveat%22 font-size=%2220%22 fill=%22%23C98A8E%22%3Eus%3C/text%3E%3C/svg%3E'};pol.appendChild(img);pol.innerHTML+='<div class="ow-polaroid-cap">Chinmay &amp; Bhavya, I love you</div>';extra.appendChild(pol)}owOpenedSet.add(i);document.getElementById('owEnv'+i).classList.add('opened');updateOwProgress();owNext(5)}
+function openOwLetter(i){var letter=CONFIG.openWhen.letters[i];document.getElementById('owLetterTitle').textContent='Open when '+letter.title;document.getElementById('owLetterBody').textContent=letter.body;document.getElementById('owLetterSign').textContent=letter.sign;var extra=document.getElementById('owLetterExtra');extra.innerHTML='';if(letter.hasPhoto){var pol=document.createElement('div');pol.className='ow-polaroid';var img=document.createElement('img');img.alt='Chinmay & Bhavya';img.loading='lazy';setupImg(img,IMAGES.argued,'us');pol.appendChild(img);pol.innerHTML+='<div class="ow-polaroid-cap">Chinmay &amp; Bhavya, I love you</div>';extra.appendChild(pol)}owOpenedSet.add(i);document.getElementById('owEnv'+i).classList.add('opened');updateOwProgress();owNext(5)}
 document.getElementById('owFinalBody').textContent=CONFIG.openWhen.finalLetter.body;
 document.getElementById('owFinalSign').textContent=CONFIG.openWhen.finalLetter.sign;
-document.getElementById('owHugBtn').onclick=function(){var hearts=['\u2764\uFE0F','\uD83D\uDC95','\uD83D\uDC96','\uD83D\uDC97','\uD83E\uDE77','\u2728','\uD83E\uDD0D','\uD83D\uDC9D'];for(var i=0;i<12;i++){var h=document.createElement('span');h.className='ow-burst-heart';h.textContent=hearts[Math.floor(Math.random()*hearts.length)];var angle=Math.random()*Math.PI*2,dist=60+Math.random()*120;h.style.setProperty('--tx',Math.cos(angle)*dist+'px');h.style.setProperty('--ty',(Math.sin(angle)*dist-80)+'px');var r=this.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=r.top+'px';h.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(h);setTimeout(function(el){el.remove()},2500,h)}};
+document.getElementById('owHugBtn').onclick=function(){var hearts=['\u2764\uFE0F','\uD83D\uDC95','\uD83D\uDC96','\uD83D\uDC97','\uD83E\uDE77','\u2728','\uD83E\uDD0D','\uD83D\uDC9D'];for(var j=0;j<12;j++){var h=document.createElement('span');h.className='ow-burst-heart';h.textContent=hearts[Math.floor(Math.random()*hearts.length)];var angle=Math.random()*Math.PI*2,dist=60+Math.random()*120;h.style.setProperty('--tx',Math.cos(angle)*dist+'px');h.style.setProperty('--ty',(Math.sin(angle)*dist-80)+'px');var r=this.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=r.top+'px';h.style.animationDelay=(Math.random()*.5)+'s';document.body.appendChild(h);setTimeout(function(el){el.remove()},2500,h)}};
 document.getElementById('owOpenBtn').onclick=function(){owOverlay.classList.add('active');document.body.style.overflow='hidden';owNext(owHasSeenIntro?4:1)};
 document.getElementById('owClose').onclick=function(){owOverlay.classList.remove('active');document.body.style.overflow=''};
 document.addEventListener('keydown',function(e){if(e.key==='Escape'&&owOverlay.classList.contains('active')){owOverlay.classList.remove('active');document.body.style.overflow=''}});
 document.getElementById('finaleText').textContent=CONFIG.finaleText;
 var heartBtn=document.getElementById('heartBtn'),finale=document.getElementById('finale'),heartEmojis=['\u2764\uFE0F','\uD83D\uDC95','\uD83D\uDC96','\uD83D\uDC97','\uD83E\uDE77','\u2728','\uD83E\uDD0D'];
-heartBtn.onclick=function(){for(var i=0;i<7;i++){var h=document.createElement('span');h.className='burst-heart';h.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];h.style.left=(heartBtn.getBoundingClientRect().left-finale.getBoundingClientRect().left+38+Math.random()*30-15)+'px';h.style.top=(heartBtn.getBoundingClientRect().top-finale.getBoundingClientRect().top)+'px';h.style.animationDelay=(Math.random()*.4)+'s';finale.appendChild(h);setTimeout(function(el){el.remove()},2200,h)}};
+heartBtn.onclick=function(){for(var j=0;j<7;j++){var h=document.createElement('span');h.className='burst-heart';h.textContent=heartEmojis[Math.floor(Math.random()*heartEmojis.length)];h.style.left=(heartBtn.getBoundingClientRect().left-finale.getBoundingClientRect().left+38+Math.random()*30-15)+'px';h.style.top=(heartBtn.getBoundingClientRect().top-finale.getBoundingClientRect().top)+'px';h.style.animationDelay=(Math.random()*.4)+'s';finale.appendChild(h);setTimeout(function(el){el.remove()},2200,h)}};
 var revealObs=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('visible');revealObs.unobserve(e.target)}})},{threshold:.1});
-function observeAll(){document.querySelectorAll('.reveal,.tl-item').forEach(function(el){revealObs.observe(el)})}
+function observeAll(){document.querySelectorAll('.reveal,.tl-item').forEach(function(el){if(!el.classList.contains('visible'))revealObs.observe(el)})}
 var mo=new MutationObserver(function(){if(main.style.display!=='none'){observeAll();mo.disconnect()}});
 mo.observe(main,{attributes:true,attributeFilter:['style']});
 setTimeout(observeAll,100);
+function loadUserFirsts(){try{return JSON.parse(localStorage.getItem('chinmayBhavya_firsts_v1'))||[]}catch(e){return[]}}
+function saveUserFirsts(arr){try{localStorage.setItem('chinmayBhavya_firsts_v1',JSON.stringify(arr))}catch(e){alert('Storage is full! Try removing some photos from your added entries.')}}
+function loadUserFavs(){try{return JSON.parse(localStorage.getItem('chinmayBhavya_favourites_v1'))||[]}catch(e){return[]}}
+function saveUserFavs(arr){try{localStorage.setItem('chinmayBhavya_favourites_v1',JSON.stringify(arr))}catch(e){alert('Storage is full! Try removing some photos from your added entries.')}}
+function deleteUserFirst(id){saveUserFirsts(loadUserFirsts().filter(function(f){return f.id!==id}))}
+function deleteUserFav(id){saveUserFavs(loadUserFavs().filter(function(f){return f.id!==id}))}
+function genId(){return Date.now().toString(36)+Math.random().toString(36).substr(2,5)}
+function compressPhoto(file,cb){if(!file){cb(null);return}var reader=new FileReader();reader.onload=function(e){var img=new Image();img.onload=function(){var canvas=document.createElement('canvas');var maxSz=900,w=img.width,h=img.height;if(w>maxSz||h>maxSz){if(w>h){h=Math.round(h*maxSz/w);w=maxSz}else{w=Math.round(w*maxSz/h);h=maxSz}}canvas.width=w;canvas.height=h;canvas.getContext('2d').drawImage(img,0,0,w,h);try{cb(canvas.toDataURL('image/jpeg',0.82))}catch(err){cb(null)}};img.src=e.target.result};reader.readAsDataURL(file)}
+var emojiOptions=['\u2764\uFE0F','\u2728','\uD83C\uDF38','\u2615','\uD83C\uDF5F','\uD83C\uDFAC','\uD83D\uDE97','\uD83C\uDF19','\uD83D\uDCF8','\uD83E\uDD17','\uD83D\uDCAC','\uD83C\uDF81'];
+function buildEmojiGrid(id){var c=document.getElementById(id);emojiOptions.forEach(function(em){var btn=document.createElement('button');btn.type='button';btn.className='emoji-opt';btn.textContent=em;btn.onclick=function(){c.querySelectorAll('.emoji-opt').forEach(function(b){b.classList.remove('selected')});btn.classList.add('selected')};c.appendChild(btn)})}
+buildEmojiGrid('af-emoji');buildEmojiGrid('afv-emoji');
+function saveBurst(el){var hearts=['\u2764\uFE0F','\uD83D\uDC95','\u2728','\uD83E\uDE77'];for(var j=0;j<6;j++){var h=document.createElement('span');h.className='ow-burst-heart';h.textContent=hearts[j%hearts.length];var angle=Math.random()*Math.PI*2,dist=40+Math.random()*80;h.style.setProperty('--tx',Math.cos(angle)*dist+'px');h.style.setProperty('--ty',(Math.sin(angle)*dist-60)+'px');var r=el.getBoundingClientRect();h.style.left=(r.left+r.width/2)+'px';h.style.top=r.top+'px';document.body.appendChild(h);setTimeout(function(x){x.remove()},2500,h)}}
+function getSuffix(d){if(d>3&&d<21)return'th';switch(d%10){case 1:return'st';case 2:return'nd';case 3:return'rd';default:return'th'}}
+var addFirstModal=document.getElementById('addFirstModal');
+document.getElementById('addFirstBtn').onclick=function(){addFirstModal.classList.add('active')};
+document.getElementById('af-cancel').onclick=function(){addFirstModal.classList.remove('active');resetFirstForm()};
+addFirstModal.onclick=function(e){if(e.target===addFirstModal){addFirstModal.classList.remove('active');resetFirstForm()}};
+function resetFirstForm(){document.getElementById('af-date').value='';document.getElementById('af-title').value='';document.getElementById('af-note').value='';document.getElementById('af-photo').value='';var area=document.getElementById('af-photo-area');var prev=area.querySelector('.photo-preview');if(prev)prev.remove();var txt=area.querySelector('.ph-text');if(txt)txt.style.display='';document.querySelectorAll('#af-emoji .emoji-opt').forEach(function(b){b.classList.remove('selected')});document.getElementById('af-error').style.display='none'}
+document.getElementById('af-photo').onchange=function(){var file=this.files[0];if(!file)return;var area=document.getElementById('af-photo-area');var prev=area.querySelector('.photo-preview');if(prev)prev.remove();var txt=area.querySelector('.ph-text');if(txt)txt.style.display='none';var preview=document.createElement('img');preview.className='photo-preview';var r=new FileReader();r.onload=function(e){preview.src=e.target.result;area.insertBefore(preview,area.firstChild)};r.readAsDataURL(file)};
+document.getElementById('af-save').onclick=function(){var dateVal=document.getElementById('af-date').value,titleVal=document.getElementById('af-title').value.trim();if(!dateVal||!titleVal){document.getElementById('af-error').style.display='block';var card=addFirstModal.querySelector('.form-card');card.style.animation='formShake .4s';setTimeout(function(){card.style.animation=''},400);return}var selEmoji=document.querySelector('#af-emoji .emoji-opt.selected');var emoji=selEmoji?selEmoji.textContent:'\u2764\uFE0F';var note=document.getElementById('af-note').value.trim();var file=document.getElementById('af-photo').files[0];var d=new Date(dateVal);var months=['January','February','March','April','May','June','July','August','September','October','November','December'];var dateStr=d.getDate()+getSuffix(d.getDate())+' '+months[d.getMonth()]+' '+d.getFullYear();compressPhoto(file,function(photoData){var arr=loadUserFirsts();arr.push({id:genId(),date:dateStr,title:titleVal,note:note,emoji:emoji,photo:photoData});saveUserFirsts(arr);addFirstModal.classList.remove('active');resetFirstForm();renderTimeline();setTimeout(function(){var items=tl.querySelectorAll('.tl-item');if(items.length){var last=items[items.length-1];last.scrollIntoView({behavior:'smooth',block:'center'});saveBurst(last)}},200)})};
+var addFavModal=document.getElementById('addFavModal');
+document.getElementById('addFavBtn').onclick=function(){addFavModal.classList.add('active')};
+document.getElementById('afv-cancel').onclick=function(){addFavModal.classList.remove('active');resetFavForm()};
+addFavModal.onclick=function(e){if(e.target===addFavModal){addFavModal.classList.remove('active');resetFavForm()}};
+function resetFavForm(){document.getElementById('afv-cat').selectedIndex=0;document.getElementById('afv-val').value='';document.getElementById('afv-note').value='';document.getElementById('afv-photo').value='';var area=document.getElementById('afv-photo-area');var prev=area.querySelector('.photo-preview');if(prev)prev.remove();var txt=area.querySelector('.ph-text');if(txt)txt.style.display='';document.querySelectorAll('#afv-emoji .emoji-opt').forEach(function(b){b.classList.remove('selected')});document.getElementById('afv-error').style.display='none'}
+document.getElementById('afv-photo').onchange=function(){var file=this.files[0];if(!file)return;var area=document.getElementById('afv-photo-area');var prev=area.querySelector('.photo-preview');if(prev)prev.remove();var txt=area.querySelector('.ph-text');if(txt)txt.style.display='none';var preview=document.createElement('img');preview.className='photo-preview';var r=new FileReader();r.onload=function(e){preview.src=e.target.result;area.insertBefore(preview,area.firstChild)};r.readAsDataURL(file)};
+document.getElementById('afv-save').onclick=function(){var valStr=document.getElementById('afv-val').value.trim();if(!valStr){document.getElementById('afv-error').style.display='block';var card=addFavModal.querySelector('.form-card');card.style.animation='formShake .4s';setTimeout(function(){card.style.animation=''},400);return}var selEmoji=document.querySelector('#afv-emoji .emoji-opt.selected');var emoji=selEmoji?selEmoji.textContent:'\u2764\uFE0F';var cat=document.getElementById('afv-cat').value;var note=document.getElementById('afv-note').value.trim();var file=document.getElementById('afv-photo').files[0];compressPhoto(file,function(photoData){var arr=loadUserFavs();arr.push({id:genId(),cat:cat,val:valStr,note:note,emoji:emoji,photo:photoData});saveUserFavs(arr);addFavModal.classList.remove('active');resetFavForm();renderFavourites();setTimeout(function(){var cards=bento.querySelectorAll('.bento-card');if(cards.length){var last=cards[cards.length-1];last.scrollIntoView({behavior:'smooth',block:'center'});saveBurst(last)}},200)})};
+document.getElementById('af-copy').onclick=function(){copyAdditions()};
+document.getElementById('afv-copy').onclick=function(){copyAdditions()};
+function copyAdditions(){var data={firsts:loadUserFirsts().map(function(f){return{date:f.date,title:f.title,note:f.note,emoji:f.emoji}}),favourites:loadUserFavs().map(function(f){return{cat:f.cat,val:f.val,note:f.note,emoji:f.emoji}})};navigator.clipboard.writeText(JSON.stringify(data,null,2)).then(function(){var btn=document.activeElement;if(btn){var orig=btn.textContent;btn.textContent='Copied!';setTimeout(function(){btn.textContent=orig},1500)}}).catch(function(){alert('Could not copy. Try selecting and copying manually.')})}
+renderTimeline();renderFavourites();
 })();
 </script>
 </body>
