@@ -450,6 +450,7 @@ CONFIG.polaroids.forEach(function(p,i){var pol=document.createElement('div');pol
 var lb=document.getElementById('lightbox');lb.onclick=function(e){if(e.target===lb||e.target.closest('.lightbox-close'))lb.classList.remove('active')};
 var owOpenedSet=new Set(),owCurrentScreen=0,owHasSeenIntro=false,owOverlay=document.getElementById('owOverlay');
 function owNext(n){if(n===4)owHasSeenIntro=true;document.querySelectorAll('.ow-screen.active').forEach(function(s){s.classList.remove('active')});owCurrentScreen=n;var next=document.getElementById('owScreen'+n);if(next){void next.offsetWidth;next.classList.add('active')}owOverlay.scrollTo(0,0);if(n===4)updateOwProgress()}
+window.owNext=owNext;
 function updateOwProgress(){var total=CONFIG.openWhen.letters.length;document.getElementById('owProgress').textContent=owOpenedSet.size+' of '+total+' opened'}
 var owEnvGrid=document.getElementById('owEnvGrid');
 CONFIG.openWhen.letters.forEach(function(letter,i){var env=document.createElement('div');env.className='ow-env';env.id='owEnv'+i;env.setAttribute('role','button');env.innerHTML='<svg class="ow-env-seal" viewBox="0 0 24 22"><path d="M12 3C6 9 2 12 2 15.5 2 18.5 4.5 21 7.5 21c1.9 0 3.4-.9 4.5-2.3C13.1 20.1 14.6 21 16.5 21 19.5 21 22 18.5 22 15.5 22 12 18 9 12 3z" fill="#C6A15B"/></svg><div class="ow-env-label">open when</div><div class="ow-env-title">'+esc(letter.title)+'</div>';env.onclick=function(){openOwLetter(i)};owEnvGrid.appendChild(env)});
